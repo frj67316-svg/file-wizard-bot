@@ -6,6 +6,17 @@ _PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _PROJECT_DIR)
 os.chdir(_PROJECT_DIR)
 
+# Make sure subdirectories are importable
+for sub in ['handlers', 'converters', 'utils']:
+    subpath = os.path.join(_PROJECT_DIR, sub)
+    if subpath not in sys.path:
+        sys.path.insert(0, subpath)
+    # Ensure __init__.py exists
+    init_file = os.path.join(subpath, '__init__.py')
+    if not os.path.exists(init_file):
+        with open(init_file, 'w') as f:
+            f.write(f'# {sub} package\n')
+
 import config
 BOT_TOKEN = config.BOT_TOKEN
 
