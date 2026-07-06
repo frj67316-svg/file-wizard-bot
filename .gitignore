@@ -1,0 +1,8 @@
+/handlers
+/converters
+/utils
+/temp
+.env
+*.db
+__pycache__/
+*.pyc
